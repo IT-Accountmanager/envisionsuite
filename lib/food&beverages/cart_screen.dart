@@ -1312,29 +1312,6 @@ class _food_cartScreenState extends State<food_CartScreen>
     return prefs.getInt('vendorId') ?? 0;
   }
 
-  Future<Map<String, String>> _authHeaders() async {
-    final prefs = await SharedPreferences.getInstance();
-    final sessionCookie =
-        prefs.getString('sessionCookie') ?? prefs.getString('JSESSIONID') ?? '';
-    final authToken =
-        prefs.getString('authToken') ?? prefs.getString('token') ?? '';
-    final vendorId = prefs.getInt('vendorId') ?? 0;
-    final Map<String, String> headers = {
-      'Content-Type': 'application/json',
-      'Accept': '*/*',
-    };
-    if (vendorId > 0) {
-      headers['vendorId'] = vendorId.toString();
-      headers['vendor-id'] = vendorId.toString();
-    }
-    if (sessionCookie.isNotEmpty) {
-      headers['Cookie'] = sessionCookie;
-    } else if (authToken.isNotEmpty) {
-      headers['Authorization'] = 'Bearer $authToken';
-    }
-    return headers;
-  }
-
   // ── Data loading ────────────────────────────────────────────────────────────
   Future<void> _loadAvailableQuantities() async {
     try {
@@ -1518,44 +1495,345 @@ class _food_cartScreenState extends State<food_CartScreen>
   void _handleExternalWallet(ExternalWalletResponse res) {}
 
   // ── QR helpers ──────────────────────────────────────────────────────────────
+  // Future<void> _generateDynamicQr() async {
+  //   if (cartData == null) return;
+  //   setState(() {
+  //     _isGeneratingQr = true;
+  //     _qrImageUrl = null;
+  //   });
+  //   try {
+  //     final prefs = await SharedPreferences.getInstance();
+  //     final vendorId = prefs.getInt('vendorId') ?? 0;
+  //     final phone = prefs.getString('phone') ?? '9876543210';
+  //     final uniqueOrderId =
+  //         'ORD${DateTime.now().millisecondsSinceEpoch}${cartData!.cartId}';
+  //     final response = await ApiClient.post("api/payments/create/qr", {
+  //       'amount': cartData!.grandTotal,
+  //       'cartId': cartData!.cartId,
+  //       'vendorId': vendorId,
+  //       'phone': phone,
+  //       'orderId': uniqueOrderId,
+  //     }, service: "food");
+  //     if (response.statusCode == 200) {
+  //       final data = jsonDecode(response.body);
+  //       setState(() {
+  //         _qrImageUrl = data['image_url']?.toString();
+  //         _qrOrderId = uniqueOrderId;
+  //         _qrPaymentId = data['id']?.toString();
+  //         selectedPaymentMethod = 'QR_Payment';
+  //       });
+  //       _startQrPolling();
+  //       Future.delayed(const Duration(milliseconds: 300), () {
+  //         if (mounted) _showQrDialog();
+  //       });
+  //     } else {
+  //       _snack("QR generation failed: ${response.statusCode}", _C.red);
+  //     }
+  //   } catch (e) {
+  //     _snack('Failed to generate QR: $e', _C.red);
+  //   } finally {
+  //     setState(() => _isGeneratingQr = false);
+  //   }
+  // }
+
+  // Future<void> _generateDynamicQr() async {
+  //   if (cartData == null) {
+  //     _snack('Cart is empty', _C.red);
+  //     return;
+  //   }
+  //
+  //   if (_isGeneratingQr) return;
+  //
+  //   if (cartData!.grandTotal <= 0) {
+  //     _snack('Invalid payment amount', _C.red);
+  //     return;
+  //   }
+  //
+  //   if (mounted) {
+  //     setState(() {
+  //       _isGeneratingQr = true;
+  //       _qrImageUrl = null;
+  //       _qrOrderId = null;
+  //       _qrPaymentId = null;
+  //       selectedPaymentMethod = 'QR_Payment';
+  //     });
+  //   }
+  //
+  //   try {
+  //     final prefs = await SharedPreferences.getInstance();
+  //
+  //     final vendorId = prefs.getInt('vendorId') ?? 0;
+  //     final phone = prefs.getString('phone') ?? '';
+  //
+  //     if (vendorId <= 0) {
+  //       _snack('Vendor information not found. Please login again.', _C.red);
+  //       return;
+  //     }
+  //
+  //     final amount = (cartData!.grandTotal).toDouble();
+  //
+  //     final uniqueOrderId =
+  //         'ORD${DateTime.now().millisecondsSinceEpoch}_${cartData!.cartId}';
+  //
+  //     final payload = {
+  //       'amount': amount,
+  //       'cartId': cartData!.cartId,
+  //       'vendorId': vendorId,
+  //       'phone': phone,
+  //       'orderId': uniqueOrderId,
+  //     };
+  //
+  //     debugPrint('══════════════════════════════════════');
+  //     debugPrint('🔵 QR GENERATION START');
+  //     debugPrint('➡️ Endpoint: api/payments/qr/webhook');
+  //     debugPrint('➡️ Payload: ${jsonEncode(payload)}');
+  //
+  //     final response = await ApiClient.post(
+  //       // 'api/payments/create/qr',
+  //       'api/payments/qr/webhook',
+  //       payload,
+  //       service: 'food',
+  //     );
+  //
+  //     debugPrint('⬅️ QR Status: ${response.statusCode}');
+  //     debugPrint('⬅️ QR Response: ${response.body}');
+  //
+  //     // Accept all successful 2xx responses.
+  //     if (response.statusCode >= 200 && response.statusCode < 300) {
+  //       if (response.body.trim().isEmpty) {
+  //         throw Exception('QR API returned an empty response');
+  //       }
+  //
+  //       final dynamic decoded = jsonDecode(response.body);
+  //
+  //       if (decoded is! Map<String, dynamic>) {
+  //         throw Exception('Invalid QR API response format');
+  //       }
+  //
+  //       final data = decoded;
+  //
+  //       /*
+  //      * Support different possible backend field names.
+  //      *
+  //      * image_url  -> current expected response
+  //      * imageUrl   -> camelCase backend
+  //      * qrImageUrl -> possible backend response
+  //      * qrUrl      -> QR image URL
+  //      * qrCode     -> QR image/string
+  //      */
+  //       final dynamic qrValue =
+  //           data['image_url'] ??
+  //               data['imageUrl'] ??
+  //               data['qrImageUrl'] ??
+  //               data['qrUrl'] ??
+  //               data['qrCode'];
+  //
+  //       final String? qrImageUrl =
+  //       qrValue?.toString().trim().isNotEmpty == true
+  //           ? qrValue.toString().trim()
+  //           : null;
+  //
+  //       final dynamic paymentId =
+  //           data['id'] ??
+  //               data['paymentId'] ??
+  //               data['payment_id'] ??
+  //               data['orderId'];
+  //
+  //       debugPrint('✅ QR image URL: $qrImageUrl');
+  //       debugPrint('✅ QR payment ID: $paymentId');
+  //
+  //       if (qrImageUrl == null || qrImageUrl.isEmpty) {
+  //         throw Exception(
+  //           'QR created successfully but no QR image URL was returned.\n'
+  //               'Response: ${response.body}',
+  //         );
+  //       }
+  //
+  //       if (!mounted) return;
+  //
+  //       setState(() {
+  //         _qrImageUrl = qrImageUrl;
+  //         _qrOrderId = uniqueOrderId;
+  //         _qrPaymentId = paymentId?.toString();
+  //         selectedPaymentMethod = 'QR_Payment';
+  //         _qrPaymentVerified = false;
+  //       });
+  //
+  //       debugPrint('🟢 QR GENERATED SUCCESSFULLY');
+  //
+  //       // Start payment status polling.
+  //       _startQrPolling();
+  //
+  //       // Show QR after state has updated.
+  //       await Future.delayed(const Duration(milliseconds: 200));
+  //
+  //       if (mounted && _qrImageUrl != null) {
+  //         _showQrDialog();
+  //       }
+  //     } else {
+  //       String errorMessage = 'QR generation failed';
+  //
+  //       try {
+  //         final dynamic errorData = jsonDecode(response.body);
+  //
+  //         if (errorData is Map<String, dynamic>) {
+  //           errorMessage =
+  //               errorData['message']?.toString() ??
+  //                   errorData['error']?.toString() ??
+  //                   errorData['errorMessage']?.toString() ??
+  //                   errorMessage;
+  //         }
+  //       } catch (_) {
+  //         if (response.body.trim().isNotEmpty) {
+  //           errorMessage = response.body.trim();
+  //         }
+  //       }
+  //
+  //       debugPrint('❌ QR API FAILED');
+  //       debugPrint('❌ Status: ${response.statusCode}');
+  //       debugPrint('❌ Body: ${response.body}');
+  //
+  //       if (mounted) {
+  //         _snack(
+  //           '$errorMessage (${response.statusCode})',
+  //           _C.red,
+  //         );
+  //       }
+  //     }
+  //   } catch (e, stackTrace) {
+  //     debugPrint('❌ QR GENERATION EXCEPTION: $e');
+  //     debugPrint('❌ STACK TRACE: $stackTrace');
+  //
+  //     if (mounted) {
+  //       _snack(
+  //         'Unable to generate QR. Please try again.',
+  //         _C.red,
+  //       );
+  //     }
+  //   } finally {
+  //     if (mounted) {
+  //       setState(() {
+  //         _isGeneratingQr = false;
+  //       });
+  //     }
+  //   }
+  // }
+
   Future<void> _generateDynamicQr() async {
-    if (cartData == null) return;
+    if (cartData == null) {
+      _snack('Cart data is unavailable', _C.red);
+      return;
+    }
+
+    if (_isGeneratingQr) return;
+
     setState(() {
       _isGeneratingQr = true;
       _qrImageUrl = null;
     });
+
     try {
       final prefs = await SharedPreferences.getInstance();
+
       final vendorId = prefs.getInt('vendorId') ?? 0;
-      final phone = prefs.getString('phone') ?? '9876543210';
+      final phone = prefs.getString('phone')?.trim() ?? '';
+
+      final amount = double.tryParse(cartData!.grandTotal.toString()) ?? 0.0;
+
+      if (vendorId <= 0) {
+        throw Exception('Vendor ID is missing');
+      }
+
+      if (amount <= 0) {
+        throw Exception('Invalid payment amount');
+      }
+
       final uniqueOrderId =
-          'ORD${DateTime.now().millisecondsSinceEpoch}${cartData!.cartId}';
-      final response = await ApiClient.post("api/payments/create/qr", {
-        'amount': cartData!.grandTotal,
+          'ORD${DateTime.now().millisecondsSinceEpoch}_${cartData!.cartId}';
+
+      final payload = {
+        'amount': amount,
         'cartId': cartData!.cartId,
         'vendorId': vendorId,
         'phone': phone,
         'orderId': uniqueOrderId,
-      }, service: "food");
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
+      };
+
+      debugPrint('══════════════════════════════════════');
+      debugPrint('🔵 QR GENERATION START');
+      debugPrint('➡️ Endpoint: api/payments/qr/webhook');
+      debugPrint('➡️ Payload: ${jsonEncode(payload)}');
+
+      final response = await ApiClient.post(
+        'api/payments/qr/webhook',
+        payload,
+        service: 'food',
+      );
+
+      debugPrint('⬅️ QR Status: ${response.statusCode}');
+      debugPrint('⬅️ QR Response: ${response.body}');
+
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        /*
+       * IMPORTANT:
+       * This API returns plain text "OK", NOT JSON.
+       *
+       * Therefore DO NOT do:
+       *
+       * jsonDecode(response.body)
+       */
+
+        debugPrint('✅ QR WEBHOOK API SUCCESS');
+
+        /*
+       * The webhook endpoint only acknowledges the request.
+       * It does NOT return the QR image URL.
+       *
+       * Store the order ID so we can track this QR payment.
+       */
+        if (!mounted) return;
+
         setState(() {
-          _qrImageUrl = data['image_url']?.toString();
-          _qrOrderId = uniqueOrderId;
-          _qrPaymentId = data['id']?.toString();
           selectedPaymentMethod = 'QR_Payment';
+          _qrOrderId = uniqueOrderId;
+          _qrPaymentId = uniqueOrderId;
         });
+
+        /*
+       * Start checking payment status.
+       */
         _startQrPolling();
+
+        /*
+       * Show QR dialog after state is updated.
+       */
         Future.delayed(const Duration(milliseconds: 300), () {
-          if (mounted) _showQrDialog();
+          if (!mounted) return;
+
+          _showQrDialog();
         });
       } else {
-        _snack("QR generation failed: ${response.statusCode}", _C.red);
+        debugPrint('❌ QR API FAILED');
+        debugPrint('❌ Status: ${response.statusCode}');
+        debugPrint('❌ Body: ${response.body}');
+
+        if (mounted) {
+          _snack('QR generation failed: ${response.statusCode}', _C.red);
+        }
       }
-    } catch (e) {
-      _snack('Failed to generate QR: $e', _C.red);
+    } catch (e, stackTrace) {
+      debugPrint('❌ QR GENERATION EXCEPTION: $e');
+      debugPrint('❌ STACK TRACE: $stackTrace');
+
+      if (mounted) {
+        _snack('Failed to generate QR: ${e.toString()}', _C.red);
+      }
     } finally {
-      setState(() => _isGeneratingQr = false);
+      if (mounted) {
+        setState(() {
+          _isGeneratingQr = false;
+        });
+      }
     }
   }
 
@@ -1649,12 +1927,75 @@ class _food_cartScreenState extends State<food_CartScreen>
                           ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(14.r),
+                            // child: _qrImageUrl != null
+                            //     ? Image.network(_qrImageUrl!, fit: BoxFit.cover)
+                            //     : Center(
+                            //         child: CircularProgressIndicator(
+                            //           color: _C.accent,
+                            //           strokeWidth: 3,
+                            //         ),
+                            //       ),
                             child: _qrImageUrl != null
-                                ? Image.network(_qrImageUrl!, fit: BoxFit.cover)
+                                ? Image.network(
+                                    _qrImageUrl!,
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      debugPrint(
+                                        '❌ QR IMAGE LOAD ERROR: $error',
+                                      );
+
+                                      return Center(
+                                        child: Padding(
+                                          padding: EdgeInsets.all(20.w),
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Icon(
+                                                Icons.broken_image_outlined,
+                                                size: 42.sp,
+                                                color: _C.red,
+                                              ),
+                                              SizedBox(height: 10.h),
+                                              Text(
+                                                'Unable to load QR',
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                  fontSize: 14.sp,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: _C.red,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  )
                                 : Center(
-                                    child: CircularProgressIndicator(
-                                      color: _C.accent,
-                                      strokeWidth: 3,
+                                    child: Padding(
+                                      padding: EdgeInsets.all(20.w),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Icon(
+                                            Icons.qr_code_2,
+                                            size: 48.sp,
+                                            color: _C.text3,
+                                          ),
+                                          SizedBox(height: 10.h),
+                                          Text(
+                                            'QR code is not available',
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                              fontSize: 14.sp,
+                                              fontWeight: FontWeight.w700,
+                                              color: _C.text2,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                           ),
@@ -1904,7 +2245,8 @@ class _food_cartScreenState extends State<food_CartScreen>
   void _openRazorpay(double amount, String orderId) {
     try {
       _razorpay.open({
-        'key': 'rzp_test_TJECsclCivENpY',
+        // 'key': 'rzp_live_TJDvykibQEsCuN',
+        'key': 'rzp_live_TUIefI3R1AWG9R',
         'order_id': orderId,
         'amount': (amount * 100).toInt(),
         'name': 'Order Payment',
@@ -2848,9 +3190,26 @@ class _food_cartScreenState extends State<food_CartScreen>
     );
   }
 
+  // void _onPaymentOptionTap(String value) {
+  //   setState(() => selectedPaymentMethod = value);
+  //   if (value == 'QR_Payment') _generateDynamicQr();
+  // }
+
   void _onPaymentOptionTap(String value) {
-    setState(() => selectedPaymentMethod = value);
-    if (value == 'QR_Payment') _generateDynamicQr();
+    // if (value == 'QR_Payment') {
+    //   if (_isGeneratingQr) return;
+    //
+    //   setState(() {
+    //     selectedPaymentMethod = 'QR_Payment';
+    //   });
+    //
+    //   _generateDynamicQr();
+    //   return;
+    // }
+
+    setState(() {
+      selectedPaymentMethod = value;
+    });
   }
 
   void _openCashDenomSheet() {

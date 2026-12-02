@@ -3037,7 +3037,7 @@ class AdvertisementPayment {
       );
 
       _razorpay.open({
-        'key': 'rzp_test_TJECsclCivENpY',
+        'key': 'rzp_live_TJDvykibQEsCuN',
         'order_id': orderId,
         'amount': (amount * 100).toInt(),
         'name': 'Advertisement Payment',

@@ -3830,12 +3830,7 @@ class MenuTabState extends State<MenuTab> {
                         ),
                         onDeleteSubCat: (sc) => _deleteSubCategory(sc),
                         onAddDish: (sc) => _openSheet(
-                          // AddDishSheet(
-                          //   rootCategoryId: cat.dishId,
-                          //   categoryId: sc.dishId,
-                          //   categoryName: sc.name,
-                          //   onSaved: _fetchData,
-                          // ),
+
                           AddDishSheet(
                             rootCategoryId: cat.dishId,
                             categoryId: sc.dishId,

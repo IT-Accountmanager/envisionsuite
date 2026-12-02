@@ -92,11 +92,11 @@ class _NotificationHubState extends State<NotificationHub> {
     );
   }
 
-  Widget _buildToggleItem(IconData icon, String text) {
+  Widget _buildToggleItem(FaIconData icon, String text) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(icon, size: 14),
+        FaIcon(icon, size: 14),
         SizedBox(width: 6),
         Text(text, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
       ],
@@ -149,7 +149,7 @@ class _SMSSettingsTabState extends State<SMSSettingsTab> {
             // Header
             Row(
               children: [
-                Icon(FontAwesomeIcons.sms, color: Color(0xFFA055B0), size: 24),
+                FaIcon(FontAwesomeIcons.sms, color: Color(0xFFA055B0), size: 24),
                 SizedBox(width: 12),
                 Text(
                   'SMS Notification Settings',
@@ -256,7 +256,7 @@ class _SMSSettingsTabState extends State<SMSSettingsTab> {
                   children: [
                     Row(
                       children: [
-                        Icon(
+                        FaIcon(
                           FontAwesomeIcons.mobileAlt,
                           color: Color(0xFF2196F3),
                           size: 20,
@@ -372,7 +372,7 @@ class _SMSSettingsTabState extends State<SMSSettingsTab> {
                           SizedBox(height: 12),
                           Row(
                             children: [
-                              Icon(
+                              FaIcon(
                                 FontAwesomeIcons.exclamationTriangle,
                                 size: 14,
                                 color: Colors.orange.shade700,
@@ -534,7 +534,7 @@ class _SMSSettingsTabState extends State<SMSSettingsTab> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
+                      FaIcon(
                         FontAwesomeIcons.checkCircle,
                         color: Colors.white,
                         size: 20,
@@ -583,7 +583,7 @@ class _SMSSettingsTabState extends State<SMSSettingsTab> {
               color: color.withOpacity(0.1),
               borderRadius: BorderRadius.circular(18),
             ),
-            child: Icon(_getIconForAlertType(title), color: color, size: 18),
+            child: FaIcon(_getIconForAlertType(title), color: color, size: 18),
           ),
           SizedBox(width: 12),
           Expanded(
@@ -615,7 +615,7 @@ class _SMSSettingsTabState extends State<SMSSettingsTab> {
     );
   }
 
-  IconData _getIconForAlertType(String title) {
+  FaIconData _getIconForAlertType(String title) {
     switch (title) {
       case 'Low Stock Alerts':
         return FontAwesomeIcons.box;
@@ -867,7 +867,7 @@ class _CustomAlertsTabState extends State<CustomAlertsTab> {
                               ),
                               child: Row(
                                 children: [
-                                  Icon(
+                                  FaIcon(
                                     FontAwesomeIcons.checkCircle,
                                     size: 14,
                                     color: color,
@@ -924,7 +924,7 @@ class _CustomAlertsTabState extends State<CustomAlertsTab> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
+                    FaIcon(
                       FontAwesomeIcons.checkCircle,
                       color: Colors.white,
                       size: 18,
@@ -1014,7 +1014,7 @@ class NotificationHistoryTab extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Icon(
+                    FaIcon(
                       FontAwesomeIcons.filter,
                       size: 16,
                       color: Colors.grey[600],
@@ -1083,7 +1083,7 @@ class NotificationHistoryTab extends StatelessWidget {
                         ),
                         child: Row(
                           children: [
-                            Icon(
+                            FaIcon(
                               FontAwesomeIcons.search,
                               size: 16,
                               color: Colors.grey[600],
@@ -1117,7 +1117,7 @@ class NotificationHistoryTab extends StatelessWidget {
                       ),
                       child: Row(
                         children: [
-                          Icon(
+                          FaIcon(
                             FontAwesomeIcons.sortAmountDown,
                             size: 14,
                             color: Colors.grey[600],
@@ -1173,7 +1173,7 @@ class NotificationHistoryTab extends StatelessWidget {
                               color: Colors.blue.withOpacity(0.1),
                               borderRadius: BorderRadius.circular(6),
                             ),
-                            child: Icon(
+                            child: FaIcon(
                               FontAwesomeIcons.box,
                               size: 16,
                               color: Colors.blue,

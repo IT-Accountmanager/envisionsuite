@@ -12,6 +12,7 @@ class PremiumAddItems extends StatefulWidget {
   final Function(Dish) onItemSaved;
   final int dishId;
   final int? parentId;
+  final int? categoryId;
   final String dishName;
   final double? price;
   final String? description;
@@ -27,6 +28,7 @@ class PremiumAddItems extends StatefulWidget {
     required this.onItemSaved,
     required this.dishId,
     this.parentId,
+    this.categoryId,
     required this.dishName,
     this.price,
     this.description,
@@ -274,6 +276,7 @@ class _PremiumAddItemsState extends State<PremiumAddItems> {
           gst: double.tryParse(gstController) ?? 0,
           packingCharges: double.tryParse(packingController) ?? 0,
           vendorId: vendorId,
+            categoryId:widget.categoryId ?? 0,
         );
 
         // Call the callback with the updated dish

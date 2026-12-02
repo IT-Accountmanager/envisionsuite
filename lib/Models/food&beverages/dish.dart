@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 
 class Dish {
   final int dishId;
+  final int categoryId;
   final double price;
   final String dishName;
   final String? tag;
@@ -24,6 +25,7 @@ class Dish {
 
   Dish({
     required this.dishId,
+    required this.categoryId,
     required this.price,
     required this.dishName,
     this.tag,
@@ -55,6 +57,7 @@ class Dish {
 
       return Dish(
         dishId: _toNum(json['dishId']).toInt(),
+          categoryId:_toNum(json['categoryId']).toInt(),
         price: _toNum(json['price']).toDouble(),
         dishName: json['dishName']?.toString() ?? '',
         tag: json['tag']?.toString(),

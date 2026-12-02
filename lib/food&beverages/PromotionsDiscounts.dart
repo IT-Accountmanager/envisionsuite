@@ -1725,7 +1725,7 @@ class CouponPayment {
 
       // 2️⃣ Prepare Razorpay checkout options
       var options = {
-        'key': 'rzp_test_TJECsclCivENpY', // 🔹 use live key in production
+        'key': 'rzp_live_TJDvykibQEsCuN', // 🔹 use live key in production
         'order_id': orderId,
         'amount': (amount * 100).toInt(), // Razorpay expects amount in paise
         'name': 'Order Payment',
@@ -1821,7 +1821,7 @@ class TopRestaurantPayment {
       }
 
       var options = {
-        'key': 'rzp_test_TJECsclCivENpY',
+        'key': 'rzp_live_TJDvykibQEsCuN',
         'order_id': orderId,
         'amount': (amount * 100).toInt(),
         'name': 'Top Restaurant Payment',

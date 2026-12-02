@@ -732,7 +732,7 @@ class _FoodBeveragesState extends State<food_beverages> {
   }
 
   Widget _buildSocialIcon({
-    required IconData icon,
+    required FaIconData icon,
     required Color color,
     required String label,
     required VoidCallback onTap,

@@ -773,20 +773,11 @@ class _HomeWrapperState extends State<HomeWrapper> {
     }
   }
 
-  Future<void> _startRinging(String orderId) async {
-    if (!_isSoundEnabled) return;
-    await NotificationService.triggerOrderSound();
-  }
 
   Future<void> _stopRinging() async {
     await NotificationService.stopOrderSound();
   }
 
-  void _stopRingingForOrder(String orderId) {
-    if (_pendingPopupOrders.isEmpty) {
-      _stopRinging();
-    }
-  }
 
   void _toggleSound() {
     bool newState = !_isSoundEnabled;
@@ -938,30 +929,6 @@ class _HomeWrapperState extends State<HomeWrapper> {
     }
   }
 
-  void _navigateToSavedAddress() async {
-    await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => SavedAddress(
-          onAddressSelected: (city, pincode, state, lat, lng, addressId) {
-            final formatted = '$city, $state - $pincode';
-            _saveAddressFromApi(
-              jsonEncode({
-                'address': formatted,
-                'city': city,
-                'state': state,
-                'pincode': pincode,
-                'latitude': lat,
-                'longitude': lng,
-              }),
-            );
-            _showSuccessMessage();
-          },
-        ),
-      ),
-    );
-    if (mounted) _loadLocationFromAPI();
-  }
 
   Future<void> _saveAddressFromApi(dynamic apiResponse) async {
     final prefs = await SharedPreferences.getInstance();

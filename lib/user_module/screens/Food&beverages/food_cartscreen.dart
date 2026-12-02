@@ -530,8 +530,8 @@ class _food_cartScreenState extends ConsumerState<food_cartScreen> {
 
   void _openRazorpayCheckout(double amount, String orderId) {
     var options = {
-      // 'key': 'rzp_test_TJECsclCivENpY',
-      'key': 'rzp_test_TJECsclCivENpY',
+      // 'key': 'rzp_live_TJDvykibQEsCuN',
+      'key': 'rzp_live_TJDvykibQEsCuN',
       'order_id': orderId,
       'amount': (amount * 100).toInt(), // Razorpay expects amount in paise
       'name': 'Order Payment',

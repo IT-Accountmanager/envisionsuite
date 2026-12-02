@@ -729,108 +729,15 @@ class _TopRestaurantCardState extends State<TopRestaurantCard> {
                 ),
               ),
             ),
-            // Positioned(
-            //   bottom: 70,
-            //   left: 0,
-            //   right: 0,
-            //   child: _buildSocialIconsRow(_bannerItem),
-            // ),
+
           ],
         ),
       ),
     );
   }
 
-  Widget _buildInfoAndActionsSection(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [_buildTimingInfo(context)],
-          ),
-          Row(
-            children: [
-              _buildActionButton(
-                text: _showKnowMore ? 'Hide Info' : 'Know More',
-                onPressed: () => setState(() {
-                  _showKnowMore = !_showKnowMore;
-                  if (_showKnowMore) _showGallery = false;
-                  widget.onExpandChange(_showKnowMore || _showGallery);
-                }),
-                color: Colors.green,
-              ),
-              const SizedBox(width: 12),
-              _buildActionButton(
-                text: _showGallery ? 'Hide Gallery' : 'View Gallery',
-                onPressed: () => setState(() {
-                  _showGallery = !_showGallery;
-                  if (_showGallery) _showKnowMore = false;
-                  widget.onExpandChange(_showKnowMore || _showGallery);
-                }),
-                color: Colors.blueAccent,
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
 
-  Widget _buildTimingInfo(BuildContext context) {
-    return _todayTiming != null
-        ? Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            const Icon(Icons.access_time, size: 14, color: Colors.green),
-            Text(
-              "Start: ${_formatTime(context, _todayTiming!.startTime)}",
-              style: const TextStyle(color: Colors.white),
-            ),
-          ],
-        ),
-        const SizedBox(height: 6),
-        Row(
-          children: [
-            const Icon(
-              Icons.access_time_filled,
-              size: 14,
-              color: Colors.red,
-            ),
-            Text(
-              "End: ${_formatTime(context, _todayTiming!.lastTime)}",
-              style: const TextStyle(color: Colors.white),
-            ),
-          ],
-        ),
-      ],
-    )
-        : const Text("No timing\n available.");
-  }
 
-  Widget _buildActionButton({
-    required String text,
-    required VoidCallback onPressed,
-    required Color color,
-  }) {
-    return ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: color,
-        foregroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        elevation: 3,
-        textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
-      ),
-      onPressed: onPressed,
-      child: Text(text),
-    );
-  }
 
   Widget _buildAboutUsSection() {
     return Container(
@@ -994,69 +901,6 @@ class _TopRestaurantCardState extends State<TopRestaurantCard> {
     );
   }
 
-  Widget _buildSocialIconsRow(Restaurent_Banner? banner) {
-    final hasAnySocialLink = [
-      banner?.facebookLink,
-      banner?.instagramLink,
-      banner?.whatsappLink,
-      banner?.twitterLink,
-    ].any((link) => link != null && link.isNotEmpty);
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      child: Wrap(
-        spacing: 20,
-        runSpacing: 10,
-        alignment: WrapAlignment.center,
-        children: [
-          if (banner?.facebookLink.isNotEmpty ?? false)
-            IconButton(
-              icon: const Icon(FontAwesomeIcons.facebook, color: Colors.blue),
-              iconSize: 35.0,
-              onPressed: () => _launchSocialUrl(banner!.facebookLink),
-              tooltip: "Facebook",
-            ),
-
-          if (banner?.instagramLink.isNotEmpty ?? false)
-            IconButton(
-              icon: const Icon(
-                FontAwesomeIcons.instagram,
-                color: Colors.purple,
-              ),
-              iconSize: 35.0,
-              onPressed: () => _launchSocialUrl(banner!.instagramLink),
-              tooltip: "Instagram",
-            ),
-
-          if (banner?.whatsappLink.isNotEmpty ?? false)
-            IconButton(
-              icon: const Icon(FontAwesomeIcons.whatsapp, color: Colors.green),
-              iconSize: 35.0,
-              onPressed: () => _launchSocialUrl(banner!.whatsappLink),
-              tooltip: "WhatsApp",
-            ),
-
-          if (banner?.twitterLink.isNotEmpty ?? false)
-            IconButton(
-              icon: const Icon(
-                FontAwesomeIcons.twitter,
-                color: Colors.lightBlue,
-              ),
-              iconSize: 35.0,
-              onPressed: () => _launchSocialUrl(banner!.twitterLink),
-              tooltip: "Twitter",
-            ),
-
-          // 👉 Show this when no social links exist
-          if (!hasAnySocialLink)
-            const Text(
-              "No social links available",
-              style: TextStyle(fontSize: 14, color: Colors.grey),
-            ),
-        ],
-      ),
-    );
-  }
 }
 
 class MenuFilterBar extends StatefulWidget {

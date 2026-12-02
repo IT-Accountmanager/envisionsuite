@@ -20,8 +20,8 @@ class Authservice {
   static SessionExpiredHandler? onSessionExpired;
 
   static const String subscription =
-      "http://staging.maamaas.com:8080/subscription";
-      // "https://backend.maamaas.com/subscription";
+      // "http://staging.maamaas.com:8080/subscription";
+      "https://backend.maamaas.com/subscription";
 
   static final Dio _dio = Dio();
 

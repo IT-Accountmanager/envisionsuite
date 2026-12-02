@@ -259,7 +259,7 @@ class _CompanyBannerSectionState extends State<CompanyBannerSection> {
 }
 
 class _SocialIcon extends StatelessWidget {
-  final IconData icon;
+  final FaIconData icon;
   final String? url;
   final Function(String?) onTap;
 

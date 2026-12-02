@@ -1,6 +1,6 @@
 
 
-package com.maamaas.partner
+package com.envision.businesssuite
 
 import android.app.Notification
 import android.app.NotificationChannel

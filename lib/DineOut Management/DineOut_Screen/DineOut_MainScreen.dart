@@ -17,7 +17,7 @@ class DineOut extends StatefulWidget {
 class _DineOutState extends State<DineOut> with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
-  final List<String> _titles = ['REQUESTS', 'RESERVATION', 'TABLES'];
+  final List<String> _titles = ['TABLES', 'REQUESTS', 'RESERVATION'];
 
   List<Map<String, dynamic>> _tables = [];
   List<Map<String, dynamic>> _reservations = [];
@@ -157,6 +157,13 @@ class _DineOutState extends State<DineOut> with SingleTickerProviderStateMixin {
                 controller: _tabController,
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
+                  BookingTab(
+                    tables: _tables,
+                    reservations: _reservations,
+                    onTablesUpdated: () {
+                      _fetchTablesFromApi();
+                    },
+                  ),
                   // ✅ REQUESTS Tab (index 0)
                   const TableRequestScreen(),
 
@@ -172,13 +179,6 @@ class _DineOutState extends State<DineOut> with SingleTickerProviderStateMixin {
                   ),
 
                   // ✅ TABLES Tab (index 2)
-                  BookingTab(
-                    tables: _tables,
-                    reservations: _reservations,
-                    onTablesUpdated: () {
-                      _fetchTablesFromApi();
-                    },
-                  ),
                 ],
               ),
             ),

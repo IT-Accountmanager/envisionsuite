@@ -562,13 +562,13 @@ class _TopRestaurantCardState extends State<TopRestaurantCard> {
         children: [
           if (banner.facebookLink.isNotEmpty)
             IconButton(
-              icon: const Icon(FontAwesomeIcons.facebook, color: Colors.blue),
+              icon: const FaIcon(FontAwesomeIcons.facebook, color: Colors.blue),
               iconSize: 35,
               onPressed: () => _launchSocialUrl(banner.facebookLink),
             ),
           if (banner.instagramLink.isNotEmpty)
             IconButton(
-              icon: const Icon(
+              icon: const FaIcon(
                 FontAwesomeIcons.instagram,
                 color: Colors.purple,
               ),
@@ -577,13 +577,13 @@ class _TopRestaurantCardState extends State<TopRestaurantCard> {
             ),
           if (banner.whatsappLink.isNotEmpty)
             IconButton(
-              icon: const Icon(FontAwesomeIcons.whatsapp, color: Colors.green),
+              icon: const FaIcon(FontAwesomeIcons.whatsapp, color: Colors.green),
               iconSize: 35,
               onPressed: () => _launchSocialUrl(banner.whatsappLink),
             ),
           if (banner.twitterLink.isNotEmpty)
             IconButton(
-              icon: const Icon(
+              icon: const FaIcon(
                 FontAwesomeIcons.twitter,
                 color: Colors.lightBlue,
               ),

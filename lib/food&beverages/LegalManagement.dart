@@ -123,7 +123,7 @@ class PrivacyPolicyTab extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 16),
             child: Row(
               children: [
-                Icon(
+                FaIcon(
                   FontAwesomeIcons.shieldAlt,
                   color: const Color(0xFF2e7d32),
                   size: 22,
@@ -451,7 +451,7 @@ class _TermsConditionsTabState extends State<TermsConditionsTab> {
                   ),
                   child: Row(
                     children: [
-                      Icon(
+                      FaIcon(
                         FontAwesomeIcons.exclamationTriangle,
                         color: const Color(0xFF856404),
                         size: 20,
@@ -598,7 +598,7 @@ class VendorGuidelinesTab extends StatelessWidget {
             ),
             child: Column(
               children: [
-                Icon(FontAwesomeIcons.utensils, color: Colors.white, size: 24),
+                FaIcon(FontAwesomeIcons.utensils, color: Colors.white, size: 24),
                 const SizedBox(height: 12),
                 Text(
                   'Food & Beverages Vendor Excellence Standards',
@@ -637,7 +637,7 @@ class VendorGuidelinesTab extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               _buildSubSection(
-                icon: Icons.people,
+                icon: FontAwesomeIcons.person,
                 title: 'Staff Hygiene & Training',
                 children: [
                   Column(
@@ -711,7 +711,7 @@ class VendorGuidelinesTab extends StatelessWidget {
   }
 
   Widget _buildSubSection({
-    required IconData icon,
+    required FaIconData icon,
     required String title,
     required List<Widget> children,
   }) {
@@ -720,7 +720,7 @@ class VendorGuidelinesTab extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(icon, color: const Color(0xFFd84315), size: 18),
+            FaIcon(icon, color: const Color(0xFFd84315), size: 18),
             const SizedBox(width: 8),
             Text(
               title,
@@ -817,7 +817,7 @@ class ComplianceStatusTab extends StatelessWidget {
             ),
             child: Column(
               children: [
-                Icon(
+                FaIcon(
                   FontAwesomeIcons.chartBar,
                   color: const Color(0xFFA055B0),
                   size: 24,
@@ -854,7 +854,7 @@ class ComplianceStatusTab extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Icon(
+                        FaIcon(
                           FontAwesomeIcons.chartPie,
                           color: const Color(0xFF2e7d32),
                           size: 20,
@@ -972,7 +972,7 @@ class ComplianceStatusTab extends StatelessWidget {
     String title,
     int percentage,
     Color color,
-    IconData icon,
+      FaIconData icon,
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -982,7 +982,7 @@ class ComplianceStatusTab extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(icon, size: 14, color: color),
+                FaIcon(icon, size: 14, color: color),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(

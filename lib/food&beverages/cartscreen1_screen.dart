@@ -892,7 +892,7 @@
 //
 //   void _openRazorpayCheckout(double amount, String orderId) {
 //     var options = {
-//       'key': 'rzp_test_TJECsclCivENpY',
+//       'key': 'rzp_live_TJDvykibQEsCuN',
 //       'order_id': orderId,
 //       'amount': (amount * 100).toInt(),
 //       'name': 'Order Payment',
